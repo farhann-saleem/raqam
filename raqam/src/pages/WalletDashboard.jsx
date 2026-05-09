@@ -199,7 +199,12 @@ export default function WalletDashboard() {
                   <div className="tx-icon">{getInitials(tx.counterpart_name || tx.counterpart_wallet_code || '?') || '?'}</div>
                   <div className="tx-details">
                     <p className="tx-name">{tx.counterpart_name || `Code ${tx.counterpart_wallet_code}`}</p>
-                    <p className="tx-date">{formatTimestamp(tx.created_at)}</p>
+                    <div className="tx-meta">
+                      <p className="tx-date">{formatTimestamp(tx.created_at)}</p>
+                      <span className="tx-code-pill">Code {tx.counterpart_wallet_code}</span>
+                      <span className="tx-channel-pill">{tx.channel === 'qr' ? 'QR' : 'Code'}</span>
+                    </div>
+                    {tx.note ? <p className="tx-note">"{tx.note}"</p> : null}
                   </div>
                 </div>
                 <div className={`tx-amount ${tx.direction === 'credit' ? 'positive' : ''}`}>
